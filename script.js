@@ -87,3 +87,26 @@ window.addEventListener('resize', () => {
 });
 
 initRain();
+
+const scene = document.querySelector('.scene');
+let isRainPaused = false;
+let lastTapTime = 0;
+const DOUBLE_TAP_DELAY = 300;
+
+function toggleRainPause() {
+  isRainPaused = !isRainPaused;
+  scene.classList.toggle('rain-paused', isRainPaused);
+}
+
+scene.addEventListener('dblclick', toggleRainPause);
+
+scene.addEventListener('touchend', (e) => {
+  const now = Date.now();
+  if (now - lastTapTime < DOUBLE_TAP_DELAY) {
+    toggleRainPause();
+    lastTapTime = 0;
+    e.preventDefault();
+  } else {
+    lastTapTime = now;
+  }
+});
